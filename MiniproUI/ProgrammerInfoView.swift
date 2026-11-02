@@ -211,7 +211,7 @@ struct SoftwareUpdateSection: View {
     private func verificationDetails(for status: SoftwareBundleVerificationStatus) -> String? {
         switch status {
         case .checksumMatch:
-            return nil
+            return "Bundle checksum verification succeeded."
         case .checksumNotAvailable:
             return "Checksum verification was not possible for this bundle."
         case .checksumMismatch:
@@ -282,11 +282,12 @@ struct SoftwareUpdateSection: View {
                             Text(fileName)
                                 .font(.system(.body, design: .monospaced))
                         } else {
-                            Text("N/A")
+                            Text("(none)")
                         }
                     }
                     .help(firmwareUrl?.path ?? "")
                     if let bundleChecksumStatus,
+                        bundleChecksumStatus != .checksumMatch,
                         let verificationDetails = verificationDetails(for: bundleChecksumStatus)
                     {
                         Text(verificationDetails)
@@ -315,6 +316,11 @@ struct SoftwareUpdateSection: View {
                     }
                 )
             }.disabled(firmwareUrl == nil)
+            .onChange(of: firmwareUrl) {
+                if firmwareUrl == nil {
+                    softwareChecksumStatus = nil
+                }
+            }
             Link(
                 "Software bundles can be downloaded from the XGecu_Software repository",
                 destination: URL(string: softwareBundleDownloadUrl)!
