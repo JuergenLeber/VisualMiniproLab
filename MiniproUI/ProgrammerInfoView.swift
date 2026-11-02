@@ -50,6 +50,12 @@ struct ProgrammerInfoView: View {
                         Section {
                             PropertyRow(label: "Model ", value: programmerInfo?.model.rawValue ?? "Unknown")
                             PropertyRow(label: "Firmware Version ", value: programmerInfo?.firmwareVersion ?? "Unknown")
+                            if let model = programmerInfo?.model,
+                                let installedBundle = UserDefaults.standard.installedSoftwareBundle(for: model),
+                                !installedBundle.fileName.isEmpty
+                            {
+                                PropertyRow(label: "Installed Software Bundle", value: installedBundle.fileName)
+                            }
                             PropertyRow(label: "Device Code ", value: programmerInfo?.deviceCode ?? "Unknown")
                             PropertyRow(label: "Serial Number ", value: programmerInfo?.serialNumber ?? "Unknown")
                             PropertyRow(
